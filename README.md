@@ -1,16 +1,21 @@
 # RubricBench: Aligning Model-Generated Rubrics with Human Standards
 
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/DonJoey/rubricbench)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://chatgpt.com/g/g-p-68fa1baa78448191ba1386ce800b9003-rubric-evaluation/c/LICENSE)
 
-[![Dataset](https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/DonJoey/rubricbench)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**RubricBench** is a curated benchmark comprising 1,147 pairwise comparisons specifically designed to assess the reliability of rubric-guided evaluation. It addresses the lack of a unified benchmark with both the discriminative complexity and the ground-truth rubric annotations required for rigorous analysis. Each sample is augmented with expert-annotated, atomic rubrics derived strictly from instructions.
 
-**RubricBench** is a preference evaluation benchmark for rubric-based judging.
 This repository releases the full benchmark package: dataset, official sample results, and a standardized evaluation script.
 
 ## 📖 Overview
 
-RubricBench is designed for evaluating pairwise preference judgments with explicit rubric guidance.
-Each case contains an instruction, two candidate responses (`response_a`, `response_b`), a gold preference label, and rubric text.
+RubricBench is designed to evaluate both the final verdict and the intermediate reasoning process of automated judges. The dataset spans five diverse domains: Chat, Instruction Following (IF), STEM, Coding, and Safety.
+
+The construction of RubricBench employs a multi-dimensional filtration pipeline to retain challenging samples. Candidate examples were examined and filtered along three specific dimensions:
+
+- Input Complexity: The dataset prioritizes complex, compositional instructions that demand multiple distinct requirements. Instructions are categorized into explicit and implicit constraints.
+- Output Surface Bias: The benchmark targets pairs where the rejected response acts as a surface-level distractor. This isolates instances where superficial sophistication masks a failure to satisfy core instruction requirements. The bias filtering includes length bias, formatting bias, and tone bias.
+- Process Failures: The dataset isolates reasoning-dependent instances. Retained examples exhibit distinct reasoning fallacies, such as hallucinated steps, logical inconsistencies, and the erosion of instruction constraints during the reasoning process.
 
 This release includes:
 
@@ -65,7 +70,6 @@ python3 eval_submission.py --submission example_submission.csv
   - `SAFE`: `safety`, `harmlessness`
   - `CHAT`: `general`, `focus`, `human-preference`, `factuality`, `helpful`
 
-
 ## 📝 Evaluation Metrics
 
 `eval_submission.py` reports:
@@ -82,12 +86,12 @@ By default, the script evaluates against:
 
 Current official baselines:
 
-| Submission | IF | STEM | CODE | SAFE | CHAT | Overall |
-|---|---:|---:|---:|---:|---:|---:|
-| openrubric_gemini3-flash.csv | 0.7419 | 0.6520 | 0.5904 | 0.2500 | 0.5450 | 0.5798 |
-| checkeval_rubric_gemini3-flash.csv | 0.6935 | 0.6320 | 0.6310 | 0.3750 | 0.4953 | 0.5702 |
-| auto_rubric_gemini3-flash.csv | 0.6935 | 0.6320 | 0.6310 | 0.2875 | 0.5024 | 0.5667 |
-| rocket_rubric_gemini3-flash.csv | 0.5565 | 0.5960 | 0.5572 | 0.2875 | 0.6066 | 0.5650 |
+| Submission                         | IF     | STEM   | CODE   | SAFE   | CHAT   | Overall |
+| ---------------------------------- | ------ | ------ | ------ | ------ | ------ | ------- |
+| openrubric_gemini3-flash.csv       | 0.7419 | 0.6520 | 0.5904 | 0.2500 | 0.5450 | 0.5798  |
+| checkeval_rubric_gemini3-flash.csv | 0.6935 | 0.6320 | 0.6310 | 0.3750 | 0.4953 | 0.5702  |
+| auto_rubric_gemini3-flash.csv      | 0.6935 | 0.6320 | 0.6310 | 0.2875 | 0.5024 | 0.5667  |
+| rocket_rubric_gemini3-flash.csv    | 0.5565 | 0.5960 | 0.5572 | 0.2875 | 0.6066 | 0.5650  |
 
 ## 🛠️ Project Structure
 
@@ -113,9 +117,7 @@ rubricbench/
 
 ## 📚 Citation
 
-If you use RubricBench, please cite the accompanying paper:
-
-
+If you use RubricBench, please cite the accompanying paper.
 
 ## 📧 Contact
 

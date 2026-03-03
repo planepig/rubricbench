@@ -1,5 +1,6 @@
 # RubricBench: Aligning Model-Generated Rubrics with Human Standards
 
+[![Paper](https://img.shields.io/badge/arXiv-2603.01562-b31b1b.svg)](https://arxiv.org/abs/2603.01562)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/DonJoey/rubricbench)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://chatgpt.com/g/g-p-68fa1baa78448191ba1386ce800b9003-rubric-evaluation/c/LICENSE)
 
@@ -118,6 +119,17 @@ rubricbench/
 ## 📚 Citation
 
 If you use RubricBench, please cite the accompanying paper.
+```
+@misc{zhang2026rubricbenchaligningmodelgeneratedrubrics,
+      title={RubricBench: Aligning Model-Generated Rubrics with Human Standards}, 
+      author={Qiyuan Zhang and Junyi Zhou and Yufei Wang and Fuyuan Lyu and Yidong Ming and Can Xu and Qingfeng Sun and Kai Zheng and Peng Kang and Xue Liu and Chen Ma},
+      year={2026},
+      eprint={2603.01562},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2603.01562}, 
+}
+```
 
 ## 📧 Contact
 
